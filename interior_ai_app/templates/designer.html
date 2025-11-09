@@ -1,0 +1,91 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Designer — AI Interior</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body>
+  <header class="designer-header">
+    <h2>Designer</h2>
+    <div>
+      <a class="btn outline" href="{% url 'logout' %}">Logout</a>
+    </div>
+  </header>
+
+  <main class="designer-main">
+    <section class="left-panel">
+  <h3>Upload & Room Details</h3>
+  <form id="uploadForm">
+    {% csrf_token %}
+    <label>Upload Room Photo</label>
+    <input type="file" id="roomImage" accept="image/*">
+
+    <label>Room Type</label>
+    <select id="roomType">
+      <option>Bedroom</option>
+      <option>Living Room</option>
+      <option>Kitchen</option>
+      <option>Bathroom</option>
+      <option>Office</option>
+    </select>
+
+    <label>Dimensions (e.g., 4m x 5m)</label>
+    <input id="dimensions" placeholder="4m x 5m">
+
+    <label>Style</label>
+    <select id="style">
+      <option>Modern</option>
+      <option>Minimalist</option>
+      <option>Industrial</option>
+      <option>Bohemian</option>
+      <option>Traditional</option>
+    </select>
+
+    <label>Budget (₹)</label>
+    <input id="budget" type="number" placeholder="50000">
+
+    <div class="button-row">
+      <button id="saveDetails" class="btn">💾 Save Details</button>
+      <button id="getSuggestion" class="btn outline" type="button">✨ Generate Design</button>
+    </div>
+  </form>
+
+  <!-- Toolbar Section -->
+  <div class="toolbar">
+    <h4>Toolbar</h4>
+    <button class="tool-btn" data-piece="bed">Add Bed</button>
+    <button class="tool-btn" data-piece="sofa">Add Sofa</button>
+    <button class="tool-btn" data-piece="table">Add Table</button>
+    <button class="tool-btn" data-piece="chair">Add Chair</button>
+    <button id="trashToggle" class="tool-btn">🗑️ Toggle Delete Mode</button>
+  </div>
+
+  <!-- 🧠 AI Suggestion Panel (Below Toolbar) -->
+  <div class="ai-suggestion-panel">
+    <h4>🧠 AI Suggestion:</h4>
+    <div id="aiSuggestionText">
+      <p>Click “Generate Design” to see AI layout suggestions here.</p>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <p>Drag furniture, resize, rotate or delete using the toolbar.</p>
+  </div>
+</section>
+
+
+    <section class="right-panel">
+  <h3>Room Planner</h3>
+  <div id="planner" class="planner-area">
+    <p class="placeholder-text">Your AI layout will appear here</p>
+  </div>
+</section>
+
+  </main>
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
